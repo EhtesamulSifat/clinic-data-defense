@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Low-Cost Data Defense for Small Healthcare Facilities | ENGL 202C Student Project</title>
+  <meta
+    name="description"
+    content="ENGL 202C student technical proposal and companion toolkit presenting a low-cost, three-layer data defense plan for small healthcare clinics and adult day care centers."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Student Project Banner -->
+  <div class="gov-banner">
+    <div class="container gov-banner__inner">
+      <span class="gov-banner__badge">
+        <span class="gov-banner__dot" aria-hidden="true"></span>
+        Penn State ENGL 202C Student Project &bull; Proposal Addressed to HHS ASTP / ONC
+      </span>
+      <span>Authors: Nataliia Katis &amp; Ehtesamul H. Sifat &bull; Instructor: Dr. Matthew Feltman</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation (Shortened Menu) -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="#top">
+        <span class="brand__mark" aria-hidden="true">LD</span>
+        <span>
+          Low-Cost Data Defense
+          <span class="brand__sub">ENGL 202C Student Proposal Site</span>
+        </span>
+      </a>
+
+      <button
+        id="navToggle"
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        Menu
+      </button>
+
+      <ul id="navLinks" class="nav-links">
+        <li><a href="#overview">Problem</a></li>
+        <li><a href="#specs">3-Layer Setup</a></li>
+        <li><a href="#runbook">Runbook</a></li>
+        <li><a href="#timeline">Timeline</a></li>
+        <li><a href="#references">References</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary" href="downloads/Final_Project_Proposal_202C.pdf" target="_blank" rel="noopener">
+          Full Proposal (PDF)
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero & Abstract Pitch -->
+    <section class="hero">
+      <div class="hero__grid-bg" aria-hidden="true"></div>
+      <div class="container hero__layout">
+        <div>
+          <span class="eyebrow">ENGL 202C Proposal Pitch &bull; Target Audience: HHS ASTP / ONC</span>
+          <h1>Low-Cost Data Defense for Small Healthcare Facilities</h1>
+          <p class="hero__lead">
+            Small clinics and adult day care centers protect private patient records without hospital IT budgets. Our team built a simple three-layer defense kit—a local staff lookup screen, migration scripts, a 15-minute Friday checklist, and staff phishing training—using free open-source tools and Backblaze B2 starting at $0.70 a month (for 100 GB).
+          </p>
+
+          <div class="hero__meta">
+            <span><strong>Authors:</strong> Nataliia Katis &amp; Ehtesamul H. Sifat</span>
+            <span><strong>Course:</strong> ENGL 202C (Student Project)</span>
+            <span><strong>Pilot Ask:</strong> $48,500 (16 Weeks)</span>
+          </div>
+
+          <div class="hero__cta">
+            <a class="btn btn-primary" href="downloads/Final_Project_Proposal_202C.pdf" target="_blank" rel="noopener">
+              Read 11-Page Proposal (PDF)
+            </a>
+            <a class="btn btn-ghost-light" href="downloads/Final_Project_Proposal_202C.docx" download>
+              Download Word (.DOCX)
+            </a>
+            <a class="btn btn-ghost-light" href="#runbook">
+              Open Friday Runbook
+            </a>
+          </div>
+        </div>
+
+        <aside class="pitch-card" aria-label="Verified Threat and Cost Snapshot">
+          <div class="pitch-card__header">
+            <span class="pitch-card__title">Peer-Reviewed Evidence Snapshot</span>
+            <span class="pitch-card__tag">Supports HIPAA</span>
+          </div>
+          <div class="metric-grid">
+            <div class="metric-box">
+              <span class="metric-box__val">43 &rarr; 91</span>
+              <span class="metric-box__label">Annual U.S. health care ransomware attacks, 2016–2021 (Neprash et al., 2022)</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-box__val">20.6%</span>
+              <span class="metric-box__label">Attacked orgs able to restore from backups (77 of 374; Neprash et al., 2022)</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-box__val">44.4%</span>
+              <span class="metric-box__label">Attacks disrupting patient care (166 of 374; Neprash et al., 2022)</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-box__val">$0.70/mo</span>
+              <span class="metric-box__label">100 GB Backblaze B2 backup storage ($0.00695/GB/mo) with BAA</span>
+            </div>
+          </div>
+          <p class="pitch-card__note">
+            Follows <strong>NIST SP 800-66 Rev. 2</strong> (NIST, 2024), <strong>HHS 405(d) HICP Technical Volume 1</strong> (HHS, 2023), and the <strong>ONC Security Risk Assessment (SRA) Tool v3.6</strong> (ONC, 2025).
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Problem & What Is Original -->
+    <section id="overview" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Executive Summary &amp; History</span>
+          <h2>Why Small Clinics Struggle—and What Our Team Built</h2>
+          <p>
+            After HIPAA and the 2009 HITECH Act pushed healthcare toward digital files, large hospitals funded full security teams. Independent clinics and adult day care centers lacked those funds and relied on desktop spreadsheets, shared logins, and USB backups.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card card--danger">
+            <h3>What Puts Small Clinics at Risk</h3>
+            <p>
+              Without IT staff or high software budgets, small clinics store patient records in unprotected everyday files.
+            </p>
+            <ul class="compare-list">
+              <li>
+                <span class="badge-pill badge-pill--red">Risk 01</span>
+                <span><strong>Shared Admin Logins:</strong> Staff share one password, breaking individual user tracking under 45 CFR &sect; 164.312(a)(2)(i).</span>
+              </li>
+              <li>
+                <span class="badge-pill badge-pill--red">Risk 02</span>
+                <span><strong>No Audit Trail:</strong> Spreadsheets cannot log who viewed, changed, or exported patient records.</span>
+              </li>
+              <li>
+                <span class="badge-pill badge-pill--red">Risk 03</span>
+                <span><strong>Fragile Backups:</strong> Only 20.6% of attacked providers restored from backups (Neprash et al., 2022).</span>
+              </li>
+              <li>
+                <span class="badge-pill badge-pill--red">Risk 04</span>
+                <span><strong>Training Gaps:</strong> In a healthcare study of 5,416 staff, 82.1% clicked at least one simulated phishing email across 20 tests (Gordon et al., 2019).</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="card card--highlight">
+            <h3>What Is Original vs. Existing Tools</h3>
+            <p>
+              We do not claim credit for existing encryption or database software. Our original contribution is building and connecting the pieces clinics lack:
+            </p>
+            <ul class="compare-list">
+              <li>
+                <span class="badge-pill badge-pill--teal">Existing</span>
+                <span><strong>Off-the-Shelf Stack:</strong> PostgreSQL 16, Windows BitLocker, <code>restic</code> (an open-source backup tool), Backblaze B2 ($0.00695/GB/mo), and HHS SRA Tool v3.6.</span>
+              </li>
+              <li>
+                <span class="badge-pill badge-pill--teal">Original</span>
+                <span><strong>Local Clinic Web Interface:</strong> Front-desk and nursing staff use simple browser search and intake forms built by our team—never raw SQL commands.</span>
+              </li>
+              <li>
+                <span class="badge-pill badge-pill--teal">Original</span>
+                <span><strong>Migration Scripts &amp; RBAC Setup:</strong> Automated scripts convert Excel sheets into least-privilege PostgreSQL roles with <code>pgaudit</code> (PostgreSQL Audit Extension) logging.</span>
+              </li>
+              <li>
+                <span class="badge-pill badge-pill--amber">Original</span>
+                <span><strong>Training, Runbook &amp; Pilot:</strong> A 30-minute staff training module, this printable 15-minute Friday runbook, and a 16-week multi-clinic pilot plan.</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Figure 1 Embedded Diagram -->
+        <figure class="card" style="margin-top: 1.75rem; text-align: center;">
+          <img
+            src="images/fig1_architecture.png"
+            alt="Diagram showing the three-layer clinic defense architecture and encrypted patient data flow"
+            style="width: 100%; max-width: 960px; height: auto; border-radius: 8px;"
+          />
+          <figcaption style="margin-top: 0.75rem; font-size: 0.88rem; color: var(--slate-600);">
+            <strong>Figure 1.</strong> Integrated three-layer defense and data flow. Teal boxes show original components built by our team; navy boxes show off-the-shelf open-source or federal tools.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 3-Layer Technical Specifications -->
+    <section id="specs" class="section section--alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Technical Specifications</span>
+          <h2>Three-Layer Setup, Staff Web UI &amp; RBAC Explorer</h2>
+          <p>
+            Our database layer builds on peer-reviewed Role-Based Access Control (RBAC) research (de Carvalho Junior &amp; Bandiera-Paiva, 2018), pairing simple browser forms for staff with strict database roles underneath.
+          </p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs" role="tablist" aria-label="Architecture Layers">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="layer1">
+            Layer 1: Technical Hardening
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="layer2">
+            Layer 2: Staff Training
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="layer3">
+            Layer 3: Admin &amp; SRA Tool
+          </button>
+        </div>
+
+        <div id="layer1" class="tab-panel active">
+          <div class="grid-3">
+            <div class="card">
+              <h3>1. Local Web UI + PostgreSQL RBAC</h3>
+              <p>
+                Staff look up patients and log visits through a local browser form built by our team. Underneath, PostgreSQL 16 enforces named logins, Row-Level Security (RLS), and <code>pgaudit</code> (the PostgreSQL Audit Extension) logging.
+              </p>
+              <span class="badge-pill badge-pill--teal">Supports HIPAA &sect; 164.312(a)–(b)</span>
+            </div>
+            <div class="card">
+              <h3>2. BitLocker AES-256 + TPM</h3>
+              <p>
+                Windows 10/11 Pro computers lock their hard drives with built-in BitLocker AES-256 encryption tied to each machine's Trusted Platform Module (TPM) security chip. Recovery keys stay printed in a locked clinic binder.
+              </p>
+              <span class="badge-pill badge-pill--teal">Aligns with NIST SP 800-66r2</span>
+            </div>
+            <div class="card">
+              <h3>3. Backblaze B2 + restic + BAA</h3>
+              <p>
+                Every night, <code>restic</code> (an open-source backup program) encrypts database snapshots locally and uploads them to Backblaze B2 ($0.00695/GB/mo) with 30-day Object Lock and a signed HIPAA Business Associate Agreement (BAA).
+              </p>
+              <span class="badge-pill badge-pill--teal">Supports HIPAA &sect; 164.308(a)(7)</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="layer2" class="tab-panel">
+          <div class="grid-3">
+            <div class="card">
+              <h3>1. Phishing Red-Flag Drills</h3>
+              <p>
+                A 30-minute staff workshop teaches receptionists and nurses to spot fake HHS links, urgent invoice scams, and unsafe attachments, supported by quarterly practice emails (Gordon et al., 2019).
+              </p>
+              <span class="badge-pill badge-pill--teal">HHS 405(d) Practice 1</span>
+            </div>
+            <div class="card">
+              <h3>2. Unique Passwords &amp; MFA</h3>
+              <p>
+                Replaces sticky-note logins with unique 14-character passphrases saved in KeePassXC ($0 open-source) or Bitwarden Teams, plus app-based Multi-Factor Authentication (MFA) on email and backups.
+              </p>
+              <span class="badge-pill badge-pill--teal">HHS 405(d) Practice 4</span>
+            </div>
+            <div class="card">
+              <h3>3. Desk &amp; Screen Discipline</h3>
+              <p>
+                Establishes two-minute auto-locks, quick <code>Win + L</code> screen locking at intake counters, and a clear rule for reporting suspicious emails right away without blame.
+              </p>
+              <span class="badge-pill badge-pill--teal">Supports HIPAA &sect; 164.308(a)(5)</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="layer3" class="tab-panel">
+          <div class="grid-3">
+            <div class="card">
+              <h3>1. 15-Minute Friday Runbook</h3>
+              <p>
+                Gives a non-technical office manager five timed Friday checks: backup alerts, monthly sandbox test-restore, BitLocker and Windows patches, staff roster review, and audit log scan.
+              </p>
+              <span class="badge-pill badge-pill--teal">Built by Our Team</span>
+            </div>
+            <div class="card">
+              <h3>2. HHS SRA Tool v3.6 Guide</h3>
+              <p>
+                Maps every question in the free federal ONC/OCR Security Risk Assessment (SRA) Tool v3.6 directly to our clinic controls, ending with section sign-off and a timestamped PDF report (ONC, 2025).
+              </p>
+              <span class="badge-pill badge-pill--teal">Aligns with ONC (2025)</span>
+            </div>
+            <div class="card">
+              <h3>3. Submitted Now vs. Grant-Funded</h3>
+              <p>
+                Submitted now: the 11-page proposal, this site, and the live Friday runbook prototype. Grant-funded: migration scripts, the local clinic web interface, the full training slide deck, and 5-clinic field testing.
+              </p>
+              <span class="badge-pill badge-pill--amber">Transparent Scope</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive RBAC Workbench -->
+        <div style="margin-top: 2.25rem;">
+          <h3 style="margin: 0 0 0.75rem; color: var(--navy-900);">
+            Interactive PostgreSQL RBAC Explorer (Enforced Behind the Clinic Web UI)
+          </h3>
+          <div class="workbench">
+            <div class="workbench__bar">
+              <span style="font-size: 0.85rem; font-weight: 700; color: #cbd5e1;">
+                Select a Role to Inspect Permissions:
+              </span>
+              <div class="role-switcher" role="group" aria-label="Database role selector">
+                <button class="role-chip active" type="button" data-role="clinician">clinician_role</button>
+                <button class="role-chip" type="button" data-role="front_desk">front_desk_role</button>
+                <button class="role-chip" type="button" data-role="clinic_admin">clinic_dba_admin</button>
+                <button class="role-chip" type="button" data-role="audit_viewer">compliance_auditor</button>
+              </div>
+            </div>
+            <div class="workbench__body">
+              <div class="workbench__perms">
+                <h4 id="rbacRoleTitle">clinician_role</h4>
+                <div id="rbacPermMatrix" class="perm-matrix"></div>
+              </div>
+              <div class="workbench__code">
+                <pre><code id="rbacSqlCode"></code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Clinic Cost Calculator -->
+        <div style="margin-top: 2.25rem;">
+          <h3 style="margin: 0 0 0.75rem; color: var(--navy-900);">
+            Monthly Clinic Operating Cost Estimator
+          </h3>
+          <div class="calc-grid">
+            <div class="card">
+              <div class="slider-group">
+                <div class="slider-label">
+                  <label for="staffCount">Clinic Staff Accounts</label>
+                  <span id="staffCountVal">10 staff</span>
+                </div>
+                <input id="staffCount" type="range" min="3" max="30" value="10" />
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-label">
+                  <label for="storageGb">Encrypted Backup Size (Backblaze B2 at $0.00695/GB)</label>
+                  <span id="storageGbVal">100 GB</span>
+                </div>
+                <input id="storageGb" type="range" min="10" max="1000" step="10" value="100" />
+              </div>
+
+              <label style="display: flex; align-items: center; gap: 0.6rem; font-size: 0.9rem; font-weight: 600; cursor: pointer;">
+                <input id="includeBitwarden" type="checkbox" />
+                Add optional cloud password manager ($4/user/mo) instead of free KeePassXC ($0)
+              </label>
+
+              <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--slate-600);">
+                Jalali and Kaiser (2018) show that uneven cybersecurity resources in hospitals leave the wider healthcare system exposed, and that smaller-budget teams do better when they keep systems simple. Our core stack uses $0 open-source tools (including KeePassXC for all 5–25 staff) plus paid Backblaze B2 ($0.00695/GB/mo, or $0.70/100 GB billed from GB 1 for a HIPAA BAA; ~$0.63 if a 10 GB free allowance applies).
+              </p>
+            </div>
+
+            <div class="cost-summary">
+              <div>
+                <span style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: #99f6e4; font-weight: 700;">
+                  Estimated Monthly Clinic Cost
+                </span>
+                <div id="totalMonthlyCost" class="cost-total">$0.70 / mo</div>
+                <div id="baaNote" style="font-size: 0.88rem; color: #fde68a; font-weight: 600; margin-top: 0.25rem;">
+                  Scales under $15/mo up to 2 TB with KeePassXC (Backblaze B2 BAA-eligible)
+                </div>
+              </div>
+              <ul class="cost-lines">
+                <li><span>PostgreSQL 16 + pgaudit + Local Web UI</span><strong>$0.00 / mo</strong></li>
+                <li><span>Windows Pro BitLocker + TPM</span><strong>$0.00 / mo</strong></li>
+                <li><span>KeePassXC (Core) / Bitwarden (Opt.)</span><strong id="pwCost">$0.00 / mo</strong></li>
+                <li><span>HHS SRA Tool v3.6 + 15-Min Runbook</span><strong>$0.00 / mo</strong></li>
+                <li><span>Backblaze B2 Off-Site Storage ($0.00695/GB)</span><strong id="b2Cost">$0.70 / mo</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 15-Minute Weekly Runbook -->
+    <section id="runbook" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Prototype Built by Our Team</span>
+          <h2>Printable 15-Minute Weekly Maintenance Runbook</h2>
+          <p>
+            Written for an office manager to finish every Friday afternoon in 15 minutes. Your progress saves in your browser, and "Print Runbook Sheet" formats a clean one-page checklist.
+          </p>
+        </div>
+
+        <div class="runbook-card">
+          <div class="runbook-top">
+            <div>
+              <h3 style="margin: 0; color: var(--navy-900);">Friday Clinic Security Check-In</h3>
+              <span id="runbookStatus" style="font-size: 0.9rem; font-weight: 700; color: var(--teal-700);">
+                0 of 5 tasks completed (0 / 15 min) — 0%
+              </span>
+            </div>
+            <div class="no-print" style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+              <button id="resetRunbookBtn" class="btn btn-outline" type="button">Reset Checklist</button>
+              <button id="printRunbookBtn" class="btn btn-navy" type="button">Print Runbook Sheet</button>
+            </div>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <div id="runbookProgress" class="progress-fill"></div>
+          </div>
+
+          <div class="checklist">
+            <label class="check-item" for="rb1">
+              <input id="rb1" class="runbook-check" type="checkbox" data-mins="3" />
+              <div>
+                <div class="check-item__title">
+                  1. Check Backblaze B2 Nightly Backup Status
+                  <span class="badge-pill badge-pill--teal">3 min</span>
+                </div>
+                <div class="check-item__desc">
+                  Confirm seven green daily snapshot emails from <code>restic</code> and verify that 30-day Object Lock remains turned on.
+                </div>
+              </div>
+            </label>
+
+            <label class="check-item" for="rb2">
+              <input id="rb2" class="runbook-check" type="checkbox" data-mins="4" />
+              <div>
+                <div class="check-item__title">
+                  2. Run Backup Checksum or Monthly Sandbox Restore
+                  <span class="badge-pill badge-pill--teal">4 min</span>
+                </div>
+                <div class="check-item__desc">
+                  Verify one snapshot checksum weekly—and restore one table into a test database once a month—so recovery is proven.
+                </div>
+              </div>
+            </label>
+
+            <label class="check-item" for="rb3">
+              <input id="rb3" class="runbook-check" type="checkbox" data-mins="3" />
+              <div>
+                <div class="check-item__title">
+                  3. Confirm BitLocker &amp; Windows Security Updates
+                  <span class="badge-pill badge-pill--teal">3 min</span>
+                </div>
+                <div class="check-item__desc">
+                  Check that every clinic computer shows BitLocker active and has no critical Windows or PostgreSQL patches overdue.
+                </div>
+              </div>
+            </label>
+
+            <label class="check-item" for="rb4">
+              <input id="rb4" class="runbook-check" type="checkbox" data-mins="3" />
+              <div>
+                <div class="check-item__title">
+                  4. Review Staff Accounts &amp; Remove Departed Workers
+                  <span class="badge-pill badge-pill--teal">3 min</span>
+                </div>
+                <div class="check-item__desc">
+                  Confirm no shared logins exist and deactivate accounts for any intern, nurse, or front-desk worker who left this week.
+                </div>
+              </div>
+            </label>
+
+            <label class="check-item" for="rb5">
+              <input id="rb5" class="runbook-check" type="checkbox" data-mins="2" />
+              <div>
+                <div class="check-item__title">
+                  5. Scan <code>pgaudit</code> Summary &amp; Phishing Log
+                  <span class="badge-pill badge-pill--teal">2 min</span>
+                </div>
+                <div class="check-item__desc">
+                  Check the read-only <code>compliance_auditor</code> summary for failed logins or off-hours exports, and log any phishing emails staff reported.
+                </div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Staff Phishing Module & HHS SRA Tool Walkthrough -->
+    <section id="training-sra" class="section section--alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Human &amp; Risk-Assessment Tools</span>
+          <h2>Interactive Phishing Drill &amp; HHS SRA Tool v3.6 Walkthrough</h2>
+          <p>
+            Gordon et al. (2019) found that a mandatory training program targeted at high-risk staff did not meaningfully reduce click rates, so our module pairs ongoing drills with technical guardrails and annual HHS SRA Tool reviews.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <!-- Phishing Spotter -->
+          <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <h3 style="margin: 0;">Module 2 Preview: Spot 4 Phishing Red Flags</h3>
+              <span id="clueCount" class="badge-pill badge-pill--amber">0 / 4 red flags spotted</span>
+            </div>
+            <p style="font-size: 0.88rem; color: var(--slate-600);">
+              Click each highlighted suspect phrase in this sample clinic email:
+            </p>
+
+            <div class="phish-mail">
+              <div class="phish-mail__head">
+                <div>
+                  <strong>From:</strong> HHS Compliance Desk &lt;<button class="clue-btn" type="button" data-clue="1" data-reason="Lookalike .com domain instead of an official .gov address.">audit@hhs-audit-verify.com</button>&gt;
+                </div>
+                <div><strong>Subject:</strong> URGENT: Mandatory Clinic HIPAA Portal Re-Verification</div>
+              </div>
+              <div class="phish-mail__body">
+                <p>Dear Clinic Administrator,</p>
+                <p>
+                  Your facility's Medicare billing access will be
+                  <button class="clue-btn" type="button" data-clue="2" data-reason="Fake 2-hour deadline meant to panic front-desk staff into skipping checks.">suspended within 2 hours</button>
+                  unless you upload your current patient roster.
+                </p>
+                <p>
+                  Please
+                  <button class="clue-btn" type="button" data-clue="3" data-reason="Asks staff to email patient records and a database password.">attach your Patient_Master.xlsx file and verify your database password</button>
+                  using our
+                  <button class="clue-btn" type="button" data-clue="4" data-reason="Shortened external link hiding a credential-stealing web page.">secure express login link (bit.ly/hhs-clinic-verify)</button>.
+                </p>
+              </div>
+            </div>
+            <div id="clueFeedback" class="clue-feedback">
+              Select any highlighted phrase above to see why it is a red flag.
+            </div>
+          </div>
+
+          <!-- HHS SRA Tool v3.6 Stepper -->
+          <div class="card">
+            <h3>Module 3 Preview: HHS SRA Tool v3.6 Guide</h3>
+            <p style="font-size: 0.88rem; color: var(--slate-600);">
+              Step-by-step workflow based on the ONC/OCR Security Risk Assessment Tool v3.6 User Guide (ONC, 2025):
+            </p>
+            <div class="tabs" style="margin-bottom: 1rem;">
+              <button class="tab-btn sra-step-btn active" type="button" data-step="0">1. Scope</button>
+              <button class="tab-btn sra-step-btn" type="button" data-step="1">2. Safeguards</button>
+              <button class="tab-btn sra-step-btn" type="button" data-step="2">3. Risk Score</button>
+              <button class="tab-btn sra-step-btn" type="button" data-step="3">4. Sign-Off</button>
+            </div>
+            <div style="background: var(--slate-100); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 1.25rem;">
+              <h4 id="sraStepTitle" style="margin: 0 0 0.5rem; color: var(--navy-900);">
+                Step 1: Clinic Profile &amp; Device List
+              </h4>
+              <p id="sraStepDesc" style="margin: 0; font-size: 0.93rem; color: var(--slate-700);">
+                Open the free HHS/ONC Security Risk Assessment (SRA) Tool v3.6 on Windows and list your clinic PCs, PostgreSQL host, local clinic web interface, and Backblaze B2 storage.
+              </p>
+            </div>
+
+            <div style="margin-top: 1.15rem; font-size: 0.87rem; color: var(--slate-600);">
+              <strong>Risks &amp; Limits Covered in Proposal:</strong> Our plan addresses audited emergency "break-the-glass" patient overrides (de Carvalho Junior &amp; Bandiera-Paiva, 2018), older Windows Home PCs ($99 Pro upgrade), clinics already running a commercial EHR, and staff resistance during rollout.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pilot Schedule & Gantt Chart -->
+    <section id="timeline" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">16-Week Pilot Schedule</span>
+          <h2>Pilot Timeline, Staffing &amp; Verification Gates</h2>
+          <p>
+            Co-leads Nataliia Katis (training and workflow lead, 220 hrs) and Ehtesamul H. Sifat (technical lead, 240 hrs) work with a student developer and pilot clinic managers across four clear check-ins.
+          </p>
+        </div>
+
+        <figure class="card" style="margin-bottom: 1.75rem; text-align: center;">
+          <img
+            src="images/fig2_gantt.png"
+            alt="16-Week ASTP/ONC Pilot Gantt Chart showing workstreams and verification gates"
+            style="width: 100%; max-width: 960px; height: auto; border-radius: 8px;"
+          />
+          <figcaption style="margin-top: 0.75rem; font-size: 0.88rem; color: var(--slate-600);">
+            <strong>Figure 2.</strong> 16-week pilot Gantt chart showing workstreams and verification gates (Starting Point, Testing Point 1, Review &amp; Testing Point 2, and Delivery Point).
+          </figcaption>
+        </figure>
+
+        <div class="timeline">
+          <article class="milestone">
+            <span class="milestone__phase">Weeks 1–3 &bull; Starting Point</span>
+            <h4>Discovery &amp; Baseline SRA</h4>
+            <p>
+              Recruit 5 partner sites (3 clinics, 2 adult day care centers), inventory spreadsheets, and score baseline HHS SRA Tool v3.6 risks.
+            </p>
+          </article>
+
+          <article class="milestone milestone--test">
+            <span class="milestone__phase">Weeks 4–8 &bull; Testing Point 1</span>
+            <h4>Hardening &amp; Restore Drills</h4>
+            <p>
+              Install BitLocker, local web lookup UI, PostgreSQL RBAC, and Backblaze B2 with BAA; verify &lt;30-min sandbox restores and zero role leaks.
+            </p>
+          </article>
+
+          <article class="milestone milestone--review">
+            <span class="milestone__phase">Weeks 9–12 &bull; Review &amp; Test 2</span>
+            <h4>Training &amp; Runbook Audit</h4>
+            <p>
+              Deliver 30-minute staff training, send phishing test #2, and confirm &ge;90% completion of the 15-minute Friday runbook.
+            </p>
+          </article>
+
+          <article class="milestone milestone--end">
+            <span class="milestone__phase">Weeks 13–16 &bull; Delivery Point</span>
+            <h4>Final Audit &amp; Open Release</h4>
+            <p>
+              Re-score all 5 sites in HHS SRA Tool v3.6, submit final pilot metrics to ASTP/ONC, and release the open toolkit publicly.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Penn State Libraries APA 7th References -->
+    <section id="references" class="section section--alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">APA 7th Edition</span>
+          <h2>References</h2>
+          <p>
+            Our proposal draws on four peer-reviewed journal articles and three federal technical guides formatted in APA 7th edition style.
+          </p>
+        </div>
+
+        <ul class="apa-list">
+          <li class="apa-item">
+            de Carvalho Junior, M. A., &amp; Bandiera-Paiva, P. (2018). Health information system role-based access control: Current security trends and challenges. <em>Journal of Healthcare Engineering</em>, <em>2018</em>, Article 6510249. <a href="https://doi.org/10.1155/2018/6510249" target="_blank" rel="noopener">https://doi.org/10.1155/2018/6510249</a>
+            <span class="apa-tag">Peer-Reviewed</span>
+          </li>
+          <li class="apa-item">
+            Gordon, W. J., Wright, A., Glynn, R. J., Kadakia, J., Mazzone, C., Leinbach, E., &amp; Landman, A. (2019). Evaluation of a mandatory phishing training program for high-risk employees at a US healthcare system. <em>Journal of the American Medical Informatics Association</em>, <em>26</em>(6), 547–552. <a href="https://doi.org/10.1093/jamia/ocz005" target="_blank" rel="noopener">https://doi.org/10.1093/jamia/ocz005</a>
+            <span class="apa-tag">Peer-Reviewed</span>
+          </li>
+          <li class="apa-item">
+            Jalali, M. S., &amp; Kaiser, J. P. (2018). Cybersecurity in hospitals: A systematic, organizational perspective. <em>Journal of Medical Internet Research</em>, <em>20</em>(5), Article e10059. <a href="https://doi.org/10.2196/10059" target="_blank" rel="noopener">https://doi.org/10.2196/10059</a>
+            <span class="apa-tag">Peer-Reviewed</span>
+          </li>
+          <li class="apa-item">
+            National Institute of Standards and Technology. (2024). <em>Implementing the Health Insurance Portability and Accountability Act (HIPAA) Security Rule: A cybersecurity resource guide</em> (NIST Special Publication 800-66, Revision 2). U.S. Department of Commerce. <a href="https://doi.org/10.6028/NIST.SP.800-66r2" target="_blank" rel="noopener">https://doi.org/10.6028/NIST.SP.800-66r2</a>
+            <span class="apa-tag">Federal Standard</span>
+          </li>
+          <li class="apa-item">
+            Neprash, H. T., McGlave, C. C., Cross, D. A., Virnig, B. A., Puskarich, M. A., Huling, J. D., Rozenshtein, A. Z., &amp; Nikpay, S. S. (2022). Trends in ransomware attacks on US hospitals, clinics, and other health care delivery organizations, 2016–2021. <em>JAMA Health Forum</em>, <em>3</em>(12), Article e224873. <a href="https://doi.org/10.1001/jamahealthforum.2022.4873" target="_blank" rel="noopener">https://doi.org/10.1001/jamahealthforum.2022.4873</a>
+            <span class="apa-tag">Peer-Reviewed</span>
+          </li>
+          <li class="apa-item">
+            Office of the National Coordinator for Health Information Technology. (2025). <em>Security Risk Assessment Tool v3.6 user guide</em>. U.S. Department of Health and Human Services. <a href="https://www.healthit.gov/topic/privacy-security/security-risk-assessment-tool" target="_blank" rel="noopener">https://www.healthit.gov/topic/privacy-security/security-risk-assessment-tool</a>
+            <span class="apa-tag">Federal Guide</span>
+          </li>
+          <li class="apa-item">
+            U.S. Department of Health and Human Services, Office of the Assistant Secretary for Preparedness and Response. (2023). <em>Health industry cybersecurity practices: Managing threats and protecting patients (HICP) – Technical volume 1: Cybersecurity practices for small health care organizations</em>. 405(d) Program. <a href="https://405d.hhs.gov/Documents/tech-vol1-508.pdf" target="_blank" rel="noopener">https://405d.hhs.gov/Documents/tech-vol1-508.pdf</a>
+            <span class="apa-tag">Federal Framework</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color: #fff;">Low-Cost Data Defense for Small Healthcare Facilities (Student Project)</strong>
+        <div>ENGL 202C Final Project Website &bull; Nataliia Katis &amp; Ehtesamul H. Sifat &bull; Not an official U.S. government website</div>
+      </div>
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <a class="btn btn-primary" href="downloads/Final_Project_Proposal_202C.pdf" target="_blank" rel="noopener">
+          View Proposal PDF
+        </a>
+        <a class="btn btn-ghost-light" href="#top">Back to Top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
